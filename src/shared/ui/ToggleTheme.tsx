@@ -5,19 +5,14 @@ import { useTheme } from 'next-themes';
 import { useEffect, useRef, useState } from 'react';
 import { CgDarkMode } from 'react-icons/cg';
 import { HiOutlineComputerDesktop } from 'react-icons/hi2';
-import {
-  IoMoonOutline,
-  IoMoonSharp,
-  IoSunny,
-  IoSunnyOutline,
-} from 'react-icons/io5';
+import { IoMoonOutline, IoSunnyOutline } from 'react-icons/io5';
 import { useToggle } from '../hooks';
 import { cn } from '../lib';
 
 type Theme = 'system' | 'light' | 'dark';
 
 export const ToggleTheme = () => {
-  const { setTheme, resolvedTheme, theme } = useTheme();
+  const { setTheme, theme } = useTheme();
   const t = useTranslations('theme');
 
   const [isMounted, setIsMounted] = useState(false);
@@ -63,20 +58,22 @@ export const ToggleTheme = () => {
       <button
         type="button"
         onClick={toggleThemeOpen}
-        className="text-navigation relative flex items-center justify-center size-11 rounded-full bg-accent/30 hover:bg-accent/50 border border-navigation/10 cursor-pointer backdrop-blur-md transition-colors duration-250"
+        className="text-navigation flex items-center justify-center size-11 rounded-full bg-accent/30 hover:bg-accent/50 border border-navigation/10 cursor-pointer backdrop-blur-md transition-colors duration-250"
         aria-label={t('menuButton')}
         aria-expanded={isThemeOpen}
       >
-        <CgDarkMode aria-hidden className="size-11 p-3" />
+        {!isMounted && <CgDarkMode aria-hidden className="size-11 p-3" />}
 
-        {isMounted && resolvedTheme === 'dark' && (
-          <IoMoonSharp
-            aria-hidden
-            className="absolute -top-0.5 -right-0.5 size-3.5"
-          />
+        {isMounted && theme === 'system' && (
+          <HiOutlineComputerDesktop aria-hidden className="size-11 p-3" />
         )}
-        {isMounted && resolvedTheme === 'light' && (
-          <IoSunny aria-hidden className="absolute top-0 right-0 size-3.5" />
+
+        {isMounted && theme === 'light' && (
+          <IoSunnyOutline aria-hidden className="size-11 p-3" />
+        )}
+
+        {isMounted && theme === 'dark' && (
+          <IoMoonOutline aria-hidden className="size-11 p-3" />
         )}
       </button>
 
