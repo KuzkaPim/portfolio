@@ -58,22 +58,22 @@ export const ToggleTheme = () => {
       <button
         type="button"
         onClick={toggleThemeOpen}
-        className="text-navigation flex items-center justify-center size-11 rounded-full bg-accent/30 hover:bg-accent/50 border border-navigation/10 cursor-pointer backdrop-blur-md transition-colors duration-250"
+        className="text-navigation flex items-center justify-center size-11 rounded-full bg-accent/30 hover:bg-accent/50 border border-navigation/10 cursor-pointer backdrop-blur-md transition-colors duration-250 p-2.5"
         aria-label={t('menuButton')}
         aria-expanded={isThemeOpen}
       >
-        {!isMounted && <CgDarkMode aria-hidden className="size-11 p-3" />}
+        {!isMounted && <CgDarkMode aria-hidden className="size-full" />}
 
         {isMounted && theme === 'system' && (
-          <HiOutlineComputerDesktop aria-hidden className="size-11 p-3" />
+          <HiOutlineComputerDesktop aria-hidden className="size-full" />
         )}
 
         {isMounted && theme === 'light' && (
-          <IoSunnyOutline aria-hidden className="size-11 p-3" />
+          <IoSunnyOutline aria-hidden className="size-full" />
         )}
 
         {isMounted && theme === 'dark' && (
-          <IoMoonOutline aria-hidden className="size-11 p-3" />
+          <IoMoonOutline aria-hidden className="size-full" />
         )}
       </button>
 
@@ -88,38 +88,38 @@ export const ToggleTheme = () => {
       >
         <button
           className={cn(
-            'transition-colors duration-250 cursor-pointer hover:bg-accent/15 rounded-full',
+            'transition-colors duration-250 cursor-pointer hover:bg-accent/15 rounded-full p-2.5',
             isMounted && theme === 'system' && 'bg-accent/15'
           )}
           type="button"
           onClick={() => selectTheme('system')}
           aria-label={t('system')}
         >
-          <HiOutlineComputerDesktop aria-hidden className="size-11 p-3" />
+          <HiOutlineComputerDesktop aria-hidden className="size-full" />
         </button>
 
         <button
           className={cn(
-            'transition-colors duration-250 cursor-pointer hover:bg-accent/15 rounded-full',
+            'transition-colors duration-250 cursor-pointer hover:bg-accent/15 rounded-full p-2.5',
             isMounted && theme === 'light' && 'bg-accent/15'
           )}
           type="button"
           onClick={() => selectTheme('light')}
           aria-label={t('light')}
         >
-          <IoSunnyOutline aria-hidden className="size-11 p-3" />
+          <IoSunnyOutline aria-hidden className="size-full" />
         </button>
 
         <button
           className={cn(
-            'transition-colors duration-250 cursor-pointer hover:bg-accent/15 rounded-full',
+            'transition-colors duration-250 cursor-pointer hover:bg-accent/15 rounded-full p-2.5',
             isMounted && theme === 'dark' && 'bg-accent/15'
           )}
           type="button"
           onClick={() => selectTheme('dark')}
           aria-label={t('dark')}
         >
-          <IoMoonOutline aria-hidden className="size-11 p-3" />
+          <IoMoonOutline aria-hidden className="size-full" />
         </button>
       </div>
     </div>
