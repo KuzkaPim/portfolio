@@ -72,7 +72,6 @@ export const DesktopHeader = ({ isHomePage, onBack }: DesktopHeaderProps) => {
                 transition-all duration-250 group
                 bg-accent/30
                 [@media(hover:hover)]:hover:bg-accent/50
-                data-[frozen=true]:[@media(hover:hover)]:bg-accent/50
                 active:scale-98
               `}
               >

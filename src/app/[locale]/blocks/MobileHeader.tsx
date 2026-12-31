@@ -71,7 +71,6 @@ export const MobileHeader = ({ isHomePage, onBack }: MobileHeaderProps) => {
             transition-all duration-250
             bg-accent/30
             [@media(hover:hover)]:hover:bg-accent/50
-            data-[frozen=true]:[@media(hover:hover)]:bg-accent/50
             active:scale-98
           `}
         >
