@@ -26,6 +26,7 @@ export const ToggleLocale = ({ keepMenuOpen = false }: ToggleLocaleProps) => {
         setIsFrozen(false);
         isGlobalFlight = false;
       }, 500);
+
       return () => clearTimeout(timer);
     }
   }, [isFrozen]);
@@ -38,7 +39,9 @@ export const ToggleLocale = ({ keepMenuOpen = false }: ToggleLocaleProps) => {
 
     const nextLocale = locale === 'en' ? 'ru' : 'en';
     const currentParams = new URLSearchParams(searchParams.toString());
+
     if (keepMenuOpen) currentParams.set('menu', 'open');
+
     const queryString = currentParams.toString()
       ? `?${currentParams.toString()}`
       : '';
@@ -77,6 +80,7 @@ export const ToggleLocale = ({ keepMenuOpen = false }: ToggleLocaleProps) => {
       >
         РУ
       </div>
+
       <div
         className={`flex items-center justify-center size-11 rounded-full transition-colors duration-250 ${!isRussian ? 'bg-accent/15' : 'text-navigation/60'}`}
       >
@@ -94,7 +98,7 @@ export const ToggleLocale = ({ keepMenuOpen = false }: ToggleLocaleProps) => {
           transition: isFrozen ? 'none' : undefined,
           willChange: 'transform',
         }}
-        aria-hidden="true"
+        aria-hidden
       >
         <CiGlobe className="size-full" />
       </div>
