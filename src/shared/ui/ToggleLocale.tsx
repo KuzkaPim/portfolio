@@ -1,9 +1,12 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { useLocale } from 'next-intl';
+import { type Locale, useLocale, useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 import { usePathname, useRouter } from '@/src/i18n/navigation';
+import { routing } from '@/src/i18n/routing';
+import { useHoverPill } from '../hooks';
+import { HoverPill } from './HoverPill';
 
 export interface ToggleLocaleProps {
   keepMenuOpen?: boolean;
@@ -11,15 +14,17 @@ export interface ToggleLocaleProps {
 
 export const ToggleLocale = ({ keepMenuOpen = false }: ToggleLocaleProps) => {
   const [isPending, startTransition] = useTransition();
-  const locale = useLocale();
+  const currentLocale = useLocale();
+  const { locales } = routing;
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const t = useTranslations('locale');
+  const { pill, showPill, hidePill } = useHoverPill();
 
-  const toggleLocale = () => {
-    if (isPending) return;
+  const selectLocale = (locale: Locale) => {
+    if (isPending || locale === currentLocale) return;
 
-    const nextLocale = locale === 'en' ? 'ru' : 'en';
     const currentParams = new URLSearchParams(searchParams.toString());
 
     if (keepMenuOpen) currentParams.set('menu', 'open');
@@ -30,38 +35,33 @@ export const ToggleLocale = ({ keepMenuOpen = false }: ToggleLocaleProps) => {
 
     startTransition(() => {
       router.replace(`${pathname}${queryString}${hash}`, {
-        locale: nextLocale,
+        locale,
         scroll: false,
       });
     });
   };
 
-  const isRussian = locale === 'ru';
-
   return (
-    <button
-      type="button"
-      onClick={toggleLocale}
-      className={`
-        relative flex items-center text-sm text-navigation rounded-full
-        backdrop-blur-md border border-navigation/10 cursor-pointer
-        transition-all duration-250
-        bg-accent/30
-        hover:bg-accent/50
-        active:scale-98
-      `}
+    <fieldset
+      aria-label={t('groupLabel')}
+      onMouseLeave={hidePill}
+      className="relative flex items-center text-sm text-navigation rounded-full backdrop-blur-md border border-navigation/10 bg-accent/30"
     >
-      <div
-        className={`flex items-center justify-center size-11 rounded-full transition-colors duration-250 p-2.5 ${isRussian ? 'bg-accent/15' : 'text-navigation/60'}`}
-      >
-        РУ
-      </div>
+      <HoverPill pill={pill} />
 
-      <div
-        className={`flex items-center justify-center size-11 rounded-full transition-colors duration-250 p-2.5 ${!isRussian ? 'bg-accent/15' : 'text-navigation/60'}`}
-      >
-        EN
-      </div>
-    </button>
+      {locales.map((locale) => (
+        <button
+          key={locale}
+          type="button"
+          aria-label={t(`${locale}Label`)}
+          aria-pressed={currentLocale === locale}
+          onClick={() => selectLocale(locale)}
+          onMouseEnter={showPill}
+          className={`relative z-10 flex cursor-pointer items-center justify-center size-11 rounded-full ${currentLocale === locale ? 'bg-accent/15' : 'text-navigation/60'}`}
+        >
+          {t(locale)}
+        </button>
+      ))}
+    </fieldset>
   );
 };

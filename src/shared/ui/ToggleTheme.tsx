@@ -89,7 +89,7 @@ export const ToggleTheme = () => {
             : '-translate-y-8 translate-x-16 scale-0 pointer-events-none'
         )}
       >
-        <HoverPill pill={pill} className="bg-accent/15" />
+        <HoverPill pill={pill} />
 
         {THEME_OPTIONS.map(({ value, Icon }) => (
           <button
@@ -102,6 +102,7 @@ export const ToggleTheme = () => {
             onClick={() => selectTheme(value)}
             onMouseEnter={showPill}
             aria-label={t(value)}
+            aria-pressed={isMounted && value === theme}
           >
             <Icon aria-hidden className="size-5.5" />
           </button>

@@ -21,6 +21,13 @@
     "light": "Light theme",
     "dark": "Dark theme"
   },
+  "locale": {
+    "ru": "RU",
+    "en": "EN",
+    "ruLabel": "Russian language",
+    "enLabel": "English language",
+    "groupLabel": "Language selection"
+  },
   "home": {
     "promo": {
       "title": "Hi, I'm Kuzma",

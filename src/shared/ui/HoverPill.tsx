@@ -13,7 +13,7 @@ export const HoverPill = ({ pill, className }: HoverPillProps) => (
   <AnimatePresence>
     {pill && (
       <motion.div
-        className={cn('absolute bg-accent/30 rounded-full', className)}
+        className={cn('absolute bg-accent/15 rounded-full', className)}
         initial={{ opacity: 0, ...pill }}
         animate={{ opacity: 1, ...pill }}
         exit={{ opacity: 0 }}
