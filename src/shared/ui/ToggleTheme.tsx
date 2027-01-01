@@ -6,10 +6,17 @@ import { useEffect, useRef, useState } from 'react';
 import { CgDarkMode } from 'react-icons/cg';
 import { HiOutlineComputerDesktop } from 'react-icons/hi2';
 import { IoMoonOutline, IoSunnyOutline } from 'react-icons/io5';
-import { useToggle } from '../hooks';
+import { useHoverPill, useToggle } from '../hooks';
 import { cn } from '../lib';
+import { HoverPill } from './HoverPill';
 
-type Theme = 'system' | 'light' | 'dark';
+const THEME_OPTIONS = [
+  { value: 'system', Icon: HiOutlineComputerDesktop },
+  { value: 'light', Icon: IoSunnyOutline },
+  { value: 'dark', Icon: IoMoonOutline },
+] as const;
+
+type Theme = (typeof THEME_OPTIONS)[number]['value'];
 
 export const ToggleTheme = () => {
   const { setTheme, theme } = useTheme();
@@ -17,6 +24,12 @@ export const ToggleTheme = () => {
 
   const [isMounted, setIsMounted] = useState(false);
   const [isThemeOpen, toggleThemeOpen, setIsThemeOpen] = useToggle(false);
+
+  const { pill, showPill, hidePill } = useHoverPill();
+
+  const CurrentIcon =
+    (isMounted && THEME_OPTIONS.find(({ value }) => value === theme)?.Icon) ||
+    CgDarkMode;
 
   const selectTheme = (theme: Theme) => {
     setTheme(theme);
@@ -62,23 +75,13 @@ export const ToggleTheme = () => {
         aria-label={t('menuButton')}
         aria-expanded={isThemeOpen}
       >
-        {!isMounted && <CgDarkMode aria-hidden className="size-5.5" />}
-
-        {isMounted && theme === 'system' && (
-          <HiOutlineComputerDesktop aria-hidden className="size-5.5" />
-        )}
-
-        {isMounted && theme === 'light' && (
-          <IoSunnyOutline aria-hidden className="size-5.5" />
-        )}
-
-        {isMounted && theme === 'dark' && (
-          <IoMoonOutline aria-hidden className="size-5.5" />
-        )}
+        <CurrentIcon aria-hidden className="size-5.5" />
       </button>
 
-      <div
+      <fieldset
+        aria-label={t('menuButton')}
         inert={!isThemeOpen}
+        onMouseLeave={hidePill}
         className={cn(
           'absolute w-11 bg-accent/30 right-0 top-13 backdrop-blur-md border border-navigation/10 rounded-full shadow-md text-navigation flex flex-col',
           isThemeOpen
@@ -86,42 +89,24 @@ export const ToggleTheme = () => {
             : '-translate-y-8 translate-x-16 scale-0 pointer-events-none'
         )}
       >
-        <button
-          className={cn(
-            'transition-colors duration-250 cursor-pointer hover:bg-accent/15 rounded-full p-2.5',
-            isMounted && theme === 'system' && 'bg-accent/15'
-          )}
-          type="button"
-          onClick={() => selectTheme('system')}
-          aria-label={t('system')}
-        >
-          <HiOutlineComputerDesktop aria-hidden className="size-5.5" />
-        </button>
+        <HoverPill pill={pill} className="bg-accent/15" />
 
-        <button
-          className={cn(
-            'transition-colors duration-250 cursor-pointer hover:bg-accent/15 rounded-full p-2.5',
-            isMounted && theme === 'light' && 'bg-accent/15'
-          )}
-          type="button"
-          onClick={() => selectTheme('light')}
-          aria-label={t('light')}
-        >
-          <IoSunnyOutline aria-hidden className="size-5.5" />
-        </button>
-
-        <button
-          className={cn(
-            'transition-colors duration-250 cursor-pointer hover:bg-accent/15 rounded-full p-2.5',
-            isMounted && theme === 'dark' && 'bg-accent/15'
-          )}
-          type="button"
-          onClick={() => selectTheme('dark')}
-          aria-label={t('dark')}
-        >
-          <IoMoonOutline aria-hidden className="size-5.5" />
-        </button>
-      </div>
+        {THEME_OPTIONS.map(({ value, Icon }) => (
+          <button
+            key={value}
+            className={cn(
+              'relative z-10 cursor-pointer rounded-full p-2.5',
+              isMounted && theme === value && 'bg-accent/15'
+            )}
+            type="button"
+            onClick={() => selectTheme(value)}
+            onMouseEnter={showPill}
+            aria-label={t(value)}
+          >
+            <Icon aria-hidden className="size-5.5" />
+          </button>
+        ))}
+      </fieldset>
     </div>
   );
 };
