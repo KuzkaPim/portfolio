@@ -3,8 +3,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { FaArrowLeftLong } from 'react-icons/fa6';
-import { Container, Swithes } from '@/src/shared/ui';
+import { BackButton, Container, Switches } from '@/src/shared/ui';
 import { NAV_ITEMS } from '../constants';
 
 interface DesktopHeaderProps {
@@ -60,31 +59,9 @@ export const DesktopHeader = ({ isHomePage, onBack }: DesktopHeaderProps) => {
             </nav>
           )}
 
-          {!isHomePage && (
-            <nav>
-              <button
-                type="button"
-                onClick={onBack}
-                className={`
-                h-11 px-5 gap-2
-                relative flex items-center text-sm text-navigation rounded-full
-                backdrop-blur-md border border-navigation/10 cursor-pointer
-                transition-all duration-250 group
-                bg-accent/30
-                [@media(hover:hover)]:hover:bg-accent/50
-                active:scale-98
-              `}
-              >
-                <FaArrowLeftLong
-                  aria-hidden
-                  className="group-hover:-translate-x-1 transition duration-150"
-                />
-                {t('back')}
-              </button>
-            </nav>
-          )}
+          {!isHomePage && <BackButton onClick={onBack} label={t('back')} />}
 
-          <Swithes />
+          <Switches />
         </div>
       </Container>
     </header>

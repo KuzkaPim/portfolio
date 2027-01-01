@@ -9,7 +9,8 @@
     "aboutMe": "Обо мне",
     "projects": "Проекты",
     "contactMe": "Контакты",
-    "back": "Назад"
+    "back": "Назад",
+    "scrollToTop": "Наверх"
   },
   "footer": {
     "copyright": "© 2026 Кузьма. Все права защищены."

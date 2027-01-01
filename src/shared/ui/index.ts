@@ -1,3 +1,4 @@
+export { BackButton } from './BackButton';
 export { Container } from './Container';
-export { Swithes } from './Swithes';
+export { Switches } from './Switches';
 export { ThemeCookieSync } from './ThemeCookieSync';

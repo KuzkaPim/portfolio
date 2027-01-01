@@ -62,18 +62,18 @@ export const ToggleTheme = () => {
         aria-label={t('menuButton')}
         aria-expanded={isThemeOpen}
       >
-        {!isMounted && <CgDarkMode aria-hidden className="size-full" />}
+        {!isMounted && <CgDarkMode aria-hidden className="size-5.5" />}
 
         {isMounted && theme === 'system' && (
-          <HiOutlineComputerDesktop aria-hidden className="size-full" />
+          <HiOutlineComputerDesktop aria-hidden className="size-5.5" />
         )}
 
         {isMounted && theme === 'light' && (
-          <IoSunnyOutline aria-hidden className="size-full" />
+          <IoSunnyOutline aria-hidden className="size-5.5" />
         )}
 
         {isMounted && theme === 'dark' && (
-          <IoMoonOutline aria-hidden className="size-full" />
+          <IoMoonOutline aria-hidden className="size-5.5" />
         )}
       </button>
 
@@ -95,7 +95,7 @@ export const ToggleTheme = () => {
           onClick={() => selectTheme('system')}
           aria-label={t('system')}
         >
-          <HiOutlineComputerDesktop aria-hidden className="size-full" />
+          <HiOutlineComputerDesktop aria-hidden className="size-5.5" />
         </button>
 
         <button
@@ -107,7 +107,7 @@ export const ToggleTheme = () => {
           onClick={() => selectTheme('light')}
           aria-label={t('light')}
         >
-          <IoSunnyOutline aria-hidden className="size-full" />
+          <IoSunnyOutline aria-hidden className="size-5.5" />
         </button>
 
         <button
@@ -119,7 +119,7 @@ export const ToggleTheme = () => {
           onClick={() => selectTheme('dark')}
           aria-label={t('dark')}
         >
-          <IoMoonOutline aria-hidden className="size-full" />
+          <IoMoonOutline aria-hidden className="size-5.5" />
         </button>
       </div>
     </div>

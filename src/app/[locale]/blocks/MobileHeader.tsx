@@ -3,10 +3,9 @@
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
-import { FaArrowLeftLong } from 'react-icons/fa6';
 import { useToggle } from '@/src/shared/hooks';
 import { cn } from '@/src/shared/lib';
-import { Swithes } from '@/src/shared/ui';
+import { BackButton, Switches } from '@/src/shared/ui';
 
 interface MobileHeaderProps {
   isHomePage: boolean;
@@ -59,24 +58,7 @@ export const MobileHeader = ({ isHomePage, onBack }: MobileHeaderProps) => {
         isHomePage && 'justify-end'
       )}
     >
-      {!isHomePage && (
-        <button
-          aria-label={t('back')}
-          onClick={onBack}
-          type="button"
-          className={`
-            size-11
-            relative flex items-center justify-center text-sm text-navigation rounded-full
-            backdrop-blur-md border border-navigation/10 cursor-pointer
-            transition-all duration-250
-            bg-accent/30
-            [@media(hover:hover)]:hover:bg-accent/50
-            active:scale-98
-          `}
-        >
-          <FaArrowLeftLong aria-hidden />
-        </button>
-      )}
+      {!isHomePage && <BackButton onClick={onBack} label={t('back')} />}
 
       <div ref={ref} className="relative">
         <button
@@ -107,7 +89,7 @@ export const MobileHeader = ({ isHomePage, onBack }: MobileHeaderProps) => {
           }
         `}
         >
-          <Swithes keepMenuOpen />
+          <Switches keepMenuOpen />
         </div>
       </div>
     </header>

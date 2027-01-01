@@ -47,7 +47,7 @@ export const ToggleLocale = ({ keepMenuOpen = false }: ToggleLocaleProps) => {
         backdrop-blur-md border border-navigation/10 cursor-pointer
         transition-all duration-250
         bg-accent/30
-        [@media(hover:hover)]:hover:bg-accent/50
+        hover:bg-accent/50
         active:scale-98
       `}
     >
