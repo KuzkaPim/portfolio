@@ -15,10 +15,10 @@ export const BackButton = ({ label, onClick }: BackButtonProps) => {
         className={`
         h-11 p-2.5 gap-2.5
         relative flex items-center text-sm text-navigation rounded-full
-        backdrop-blur-md border border-navigation/10 cursor-pointer
+        border border-navigation/10 cursor-pointer
         transition-all duration-250 group
-        bg-accent/30
-        hover:bg-accent/50
+        bg-surface
+        hover:bg-surface-hover
         active:scale-98
       `}
       >

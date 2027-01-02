@@ -71,7 +71,7 @@ export const ToggleTheme = () => {
       <button
         type="button"
         onClick={toggleThemeOpen}
-        className="text-navigation flex items-center justify-center size-11 rounded-full bg-accent/30 hover:bg-accent/50 border border-navigation/10 cursor-pointer backdrop-blur-md transition-colors duration-250 p-2.5"
+        className="text-navigation flex items-center justify-center size-11 rounded-full bg-surface hover:bg-surface-hover border border-navigation/10 cursor-pointer transition-colors duration-250 p-2.5"
         aria-label={t('menuButton')}
         aria-expanded={isThemeOpen}
       >
@@ -83,7 +83,7 @@ export const ToggleTheme = () => {
         inert={!isThemeOpen}
         onMouseLeave={hidePill}
         className={cn(
-          'absolute w-11 bg-accent/30 right-0 top-13 backdrop-blur-md border border-navigation/10 rounded-full shadow-md text-navigation flex flex-col',
+          'absolute w-11 bg-surface right-0 top-13 border border-navigation/10 rounded-full shadow-md text-navigation flex flex-col',
           isThemeOpen
             ? 'translate-y-0 translate-x-0 scale-100 animate-bump-bottom pointer-events-auto'
             : '-translate-y-8 translate-x-16 scale-0 pointer-events-none'
@@ -96,7 +96,7 @@ export const ToggleTheme = () => {
             key={value}
             className={cn(
               'relative z-10 cursor-pointer rounded-full p-2.5',
-              isMounted && theme === value && 'bg-accent/15'
+              isMounted && theme === value && 'bg-surface-hover'
             )}
             type="button"
             onClick={() => selectTheme(value)}

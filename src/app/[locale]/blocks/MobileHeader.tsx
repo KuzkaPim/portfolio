@@ -63,7 +63,7 @@ export const MobileHeader = ({ isHomePage, onBack }: MobileHeaderProps) => {
       <div ref={ref} className="relative">
         <button
           type="button"
-          className={`size-11 py-1.5 px-2 flex flex-col justify-center items-center rounded-2xl cursor-pointer gap-[5px] bg-accent/30 backdrop-blur-md border border-navigation/10 active:scale-90 transition duration-250 hover:bg-accent/50 ${isMenuOpen ? 'rotate-20' : ''}`}
+          className={`size-11 py-1.5 px-2 flex flex-col justify-center items-center rounded-2xl cursor-pointer gap-[5px] bg-surface border border-navigation/10 active:scale-90 transition duration-250 hover:bg-surface-hover ${isMenuOpen ? 'rotate-20' : ''}`}
           onClick={toggleMenu}
           aria-label="Toggle menu"
           aria-expanded={isMenuOpen}

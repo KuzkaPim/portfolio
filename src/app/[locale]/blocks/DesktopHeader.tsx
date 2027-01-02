@@ -20,7 +20,7 @@ export const DesktopHeader = ({ isHomePage, onBack }: DesktopHeaderProps) => {
         <div className="flex justify-between items-center">
           {isHomePage && (
             <nav
-              className="relative bg-accent/30 rounded-full backdrop-blur-md border border-navigation/10"
+              className="relative isolate bg-surface rounded-full border border-navigation/10"
               onMouseLeave={hidePill}
             >
               <HoverPill pill={pill} />

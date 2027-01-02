@@ -45,7 +45,7 @@ export const ToggleLocale = ({ keepMenuOpen = false }: ToggleLocaleProps) => {
     <fieldset
       aria-label={t('groupLabel')}
       onMouseLeave={hidePill}
-      className="relative flex items-center text-sm text-navigation rounded-full backdrop-blur-md border border-navigation/10 bg-accent/30"
+      className="relative isolate flex items-center text-sm text-navigation rounded-full border border-navigation/10 bg-surface"
     >
       <HoverPill pill={pill} />
 
@@ -57,7 +57,7 @@ export const ToggleLocale = ({ keepMenuOpen = false }: ToggleLocaleProps) => {
           aria-pressed={currentLocale === locale}
           onClick={() => selectLocale(locale)}
           onMouseEnter={showPill}
-          className={`relative z-10 flex cursor-pointer items-center justify-center size-11 rounded-full ${currentLocale === locale ? 'bg-accent/15' : 'text-navigation/60'}`}
+          className={`relative z-10 flex cursor-pointer items-center justify-center size-11 rounded-full ${currentLocale === locale ? 'bg-surface-hover' : 'text-navigation/60'}`}
         >
           {t(locale)}
         </button>

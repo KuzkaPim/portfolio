@@ -35,7 +35,7 @@ export const UpArrow = () => {
       onClick={handleClick}
       aria-label={t('scrollToTop')}
       inert={!isVisible}
-      className={`bg-accent/30 backdrop-blur-md border border-navigation/10 size-11 right-2 bottom-4 p-1 rounded-full transition duration-250 hover:bg-accent/50 cursor-pointer fixed z-20 flex justify-center items-center active:scale-105 group/upArrow ${isVisible ? 'scale-100' : 'scale-50 opacity-0 pointer-events-none'}`}
+      className={`bg-surface border border-navigation/10 size-11 right-2 bottom-4 p-1 rounded-full transition duration-250 hover:bg-surface-hover cursor-pointer fixed z-20 flex justify-center items-center active:scale-105 group/upArrow ${isVisible ? 'scale-100' : 'scale-50 opacity-0 pointer-events-none'}`}
     >
       <IoArrowUp className="text-navigation size-5.5 transition duration-250 group-hover/upArrow:-translate-y-0.5" />
     </button>

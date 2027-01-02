@@ -9,6 +9,8 @@
   --color-layer: var(--color-layer);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
 
   --animate-bump-left: bump-left 0.5s ease-out;
   --animate-bump-bottom: bump-bottom 0.5s ease-out;
@@ -49,6 +51,8 @@
   --color-layer: var(--color-neutral-200);
   --accent: hsl(160, 85%, 40%);
   --accent-hover: hsl(160, 85%, 37%);
+  --surface: hsl(160, 57%, 82%);
+  --surface-hover: hsl(160, 57%, 76%);
 }
 
 .dark {
@@ -60,6 +64,8 @@
   --color-layer: var(--color-neutral-800);
   --accent: hsl(160, 85%, 30%);
   --accent-hover: hsl(160, 85%, 27%);
+  --surface: hsl(160, 65%, 12%);
+  --surface-hover: hsl(160, 71%, 14%);
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
