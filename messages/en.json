@@ -47,13 +47,13 @@
       "ui": "UI",
       "quality": "Quality & CI",
       "tools": "Tooling",
-      "backend": "Backend"
+      "backend": "Backend & CMS"
     },
     "aboutMe": {
       "title": "About Me",
-      "paragraph1": "Hi! I'm Kuzma, a frontend developer with 1.5+ years of commercial experience in SaaS products. My stack is <tech>React</tech>, <tech>Next.js</tech> and <tech>TypeScript</tech>.",
-      "paragraph2": "At Hubnity I am the sole frontend developer: I built the client side of a B2B time-tracking platform from scratch and own it from architecture to release. Localized the product into 35+ languages (<tech>next-intl</tech>) and introduced automated checks that catch errors before they ship.",
-      "paragraph3": "Before that, at the InviteKZ startup, I ran the product end to end after part of the team left — the interface and the server side (<tech>NestJS</tech>, <tech>PostgreSQL</tech>, an <tech>Nx</tech> monorepo). That's why I understand the full development cycle and quickly find common ground with backend developers on APIs."
+      "paragraph1": "Hi! I'm Kuzma, a frontend developer. I've worked in commercial web development since January 2025. My core stack is <tech>React</tech>, <tech>Next.js</tech> and <tech>TypeScript</tech>.",
+      "paragraph2": "I currently develop a shared storefront for European furniture stores with <tech>Next.js</tech> and <tech>Shopware 6</tech>, along with a website and custom CMS for a German software studio. Before that, at Hubnity, I oversaw frontend development for a B2B platform from architecture to release, localized it into 35+ languages (<tech>next-intl</tech>) and coordinated the work of two frontend developers.",
+      "paragraph3": "I started at the InviteKZ startup, where I took over the entire product after some team members left: both the interface and the server side (<tech>NestJS</tech>, <tech>PostgreSQL</tech>). I also work on the backend in my current projects, using <tech>Symfony</tech> and <tech>Django</tech>. That's why I understand the full development cycle and quickly find common ground with backend developers on APIs."
     },
     "projects": {
       "title": "Projects",
@@ -62,15 +62,25 @@
       "websiteLinkLabel": "Visit the website",
       "emptyLinkLabel": "No link",
       "projects": {
+        "jvMoebel": {
+          "title": "JVMöbel (project)",
+          "duration": "November 2026 – Present",
+          "description": "A shared storefront for European furniture stores serving Germany, Austria and Switzerland. Part of a team migrating the stores from CosmoShop to Shopware 6. Reduced Shopware API requests by 17% in a test environment, localized the catalog, cart and checkout for English-speaking customers and fixed redirects from legacy URLs after the migration. Wrote Playwright tests for localization, redirects and caching."
+        },
+        "automatonSoft": {
+          "title": "AutomatonSoft (project)",
+          "duration": "November 2026 – Present",
+          "description": "A website and custom CMS for a German software studio to manage its portfolio and client inquiries. Migrated 50 pages to a single design system and raised local Lighthouse accessibility scores from 96 to 100 on the homepage and portfolio page. Built a reusable template for eight industry landing pages. Added drag-and-drop sorting and draft recovery to the CMS, plus search, statuses and notifications for inquiries."
+        },
         "hubnity": {
           "title": "Hubnity (B2B SaaS)",
-          "duration": "February 2026 – Present",
-          "description": "A time-tracking and team-productivity platform (a Hubstaff alternative). Sole frontend developer: built the client side from scratch — 36 modules, including analytics dashboards, activity logs and reports. Localized the product into 35+ languages (four right-to-left), introduced an automated pre-release check of all 141 site pages, coordinated 3 developers."
+          "duration": "February 2026 – October 2026",
+          "description": "A B2B SaaS platform for time tracking and productivity analytics, built by a five-person team. Built and shipped the frontend from scratch: chose the architecture and tech stack and implemented 36 modules, including analytics dashboards, activity logs and reports. Localized the interface into 35+ languages with right-to-left support and automated checks for the marketing website before each release. Coordinated the work of two frontend developers and reviewed their code."
         },
         "inviteKz": {
           "title": "InviteKZ (startup)",
           "duration": "January 2025 – January 2026",
-          "description": "An online builder for digital event invitations. After part of the team left, ran the product end to end — the interface and the server side (NestJS, PostgreSQL). Developed a visual invitation editor with drag-and-drop, image cropping and date/time pickers; made CI code checks more than twice as fast (Nx, GitLab CI)."
+          "description": "An online builder for digital event invitations, developed by a four-person team. Built the visual invitation editor in React with drag-and-drop, element resizing, image cropping and date and time selection. Took over development of the entire product after some team members left, including the NestJS and PostgreSQL backend. Cut GitLab CI check times by more than half with Nx."
         },
         "portfolio": {
           "title": "Personal portfolio",

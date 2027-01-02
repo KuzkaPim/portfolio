@@ -4,8 +4,10 @@ import { useTranslations } from 'next-intl';
 import type { ProjectInfo } from '@/src/shared/consts';
 import { ProjectLink } from './ProjectLink';
 import {
+  AutomatonSoftPreview,
   HubnityPreview,
   InviteKzPreview,
+  JvMoebelPreview,
   PortfolioPreview,
 } from './ProjectPreviews';
 
@@ -14,6 +16,8 @@ interface ProjectCardProps {
 }
 
 const PREVIEWS: Record<string, React.ReactNode> = {
+  jvMoebel: <JvMoebelPreview />,
+  automatonSoft: <AutomatonSoftPreview />,
   hubnity: <HubnityPreview />,
   inviteKz: <InviteKzPreview />,
   portfolio: <PortfolioPreview />,

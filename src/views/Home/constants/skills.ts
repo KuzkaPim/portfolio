@@ -6,6 +6,7 @@ export const SKILLS = {
     'Next.js',
     'App Router',
     'Server Components',
+    'Server Actions',
     'SSR',
     'SSG',
     'HTML5',
@@ -30,6 +31,7 @@ export const SKILLS = {
     'next-intl',
     'RTL',
     'Accessibility',
+    'Responsive Design',
     'SEO',
     'Figma',
   ],
@@ -40,6 +42,7 @@ export const SKILLS = {
     'Unit Testing',
     'Code Review',
     'CI/CD',
+    'GitHub Actions',
     'GitLab CI',
     'Docker',
   ],
@@ -55,7 +58,18 @@ export const SKILLS = {
     'Prettier',
     'Husky',
   ],
-  backend: ['NestJS', 'Node.js', 'PostgreSQL', 'TypeORM', 'JWT'],
+  backend: [
+    'Node.js',
+    'NestJS',
+    'PostgreSQL',
+    'TypeORM',
+    'JWT',
+    'Shopware 6',
+    'PHP',
+    'Symfony',
+    'Python',
+    'Django',
+  ],
 };
 
 type SkillCategory = keyof typeof SKILLS;
